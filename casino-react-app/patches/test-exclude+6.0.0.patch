@@ -1,0 +1,33 @@
+diff --git a/node_modules/test-exclude/index.js b/node_modules/test-exclude/index.js
+index aecb72d..bdd007f 100644
+--- a/node_modules/test-exclude/index.js
++++ b/node_modules/test-exclude/index.js
+@@ -1,8 +1,8 @@
+ 'use strict';
+ 
+ const path = require('path');
+-const { promisify } = require('util');
+-const glob = promisify(require('glob'));
++// glob >= 9 has no callback API: use its promise-based glob() and globSync()
++const glob = require('glob');
+ const minimatch = require('minimatch');
+ const { defaults } = require('@istanbuljs/schema');
+ const isOutsideDir = require('./is-outside-dir');
+@@ -113,7 +113,7 @@ class TestExclude {
+         }
+ 
+         return glob
+-            .sync(globPatterns, globOptions)
++            .globSync(globPatterns, globOptions)
+             .filter(file => this.shouldInstrument(path.resolve(cwd, file)));
+     }
+ 
+@@ -126,7 +126,7 @@ class TestExclude {
+             globOptions.ignore = this.exclude;
+         }
+ 
+-        const list = await glob(globPatterns, globOptions);
++        const list = await glob.glob(globPatterns, globOptions);
+         return list.filter(file => this.shouldInstrument(path.resolve(cwd, file)));
+     }
+ }

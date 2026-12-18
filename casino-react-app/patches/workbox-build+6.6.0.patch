@@ -1,0 +1,20 @@
+diff --git a/node_modules/workbox-build/build/lib/get-file-details.js b/node_modules/workbox-build/build/lib/get-file-details.js
+index 0bee39d..993b125 100644
+--- a/node_modules/workbox-build/build/lib/get-file-details.js
++++ b/node_modules/workbox-build/build/lib/get-file-details.js
+@@ -20,12 +20,13 @@ function getFileDetails({ globDirectory, globFollow, globIgnores, globPattern, g
+     let globbedFiles;
+     let warning = '';
+     try {
+-        globbedFiles = glob_1.default.sync(globPattern, {
++        // glob >= 9: named globSync export, results are no longer sorted
++        globbedFiles = glob_1.globSync(globPattern, {
+             cwd: globDirectory,
+             follow: globFollow,
+             ignore: globIgnores,
+             strict: globStrict,
+-        });
++        }).sort();
+     }
+     catch (err) {
+         throw new Error(errors_1.errors['unable-to-glob-files'] +
