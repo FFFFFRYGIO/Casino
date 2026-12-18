@@ -5,7 +5,7 @@ A Spring Boot backend (`src/`, `pom.xml`) and a React frontend (`casino-react-ap
 ## Prerequisites
 
 - Java 17
-- Node.js 22 or newer (comes with npm)
+- Node.js 22.12 or newer (comes with npm). Some build tooling dependencies are ES modules loaded with `require()`, which older Node.js versions do not support
 
 ## Frontend setup
 
