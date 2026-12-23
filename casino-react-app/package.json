@@ -37,7 +37,7 @@
     "shell-quote": "^1.11.0",
     "source-map-js": "^1.2.2",
     "glob": "^14.0.9",
-    "postcss-selector-parser": "^7.1.6",
+    "postcss-selector-parser": "^7.2.1",
     "@istanbuljs/load-nyc-config": {
       "js-yaml": "^4.1.0"
     },
